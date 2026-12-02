@@ -1,0 +1,22 @@
+{
+  "name": "asesmen-pendataan-siswa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi Pendataan Kondisi dan Dukungan Siswa - Asesmen XI RPL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node scripts/seed.js",
+    "uji": "node scripts/uji.js",
+    "check": "node --check app.js && node --check config/db.js && node --check controllers/authController.js && node --check controllers/studentController.js && node --check controllers/staffController.js && node --check middleware/auth.js && node --check middleware/csrf.js && node --check routes/authRoutes.js && node --check routes/studentRoutes.js && node --check routes/staffRoutes.js && node --check routes/fotoRoutes.js && node --check middleware/upload.js && node --check controllers/fotoController.js && node --check scripts/uji.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "mysql2": "^3.12.0"
+  }
+}

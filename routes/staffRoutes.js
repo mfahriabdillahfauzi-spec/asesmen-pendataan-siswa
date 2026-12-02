@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const controller = require('../controllers/staffController');
+const { requireRole } = require('../middleware/auth');
+const { verifyCsrf } = require('../middleware/csrf');
+router.get('/', requireRole('petugas'), controller.dashboard);
+router.get('/petugas/pengajuan', requireRole('petugas'), controller.list);
+router.get('/petugas/pengajuan/:id', requireRole('petugas'), controller.detail);
+router.post('/petugas/pengajuan/:id', requireRole('petugas'), verifyCsrf, controller.update);
+router.get('/petugas/akun', requireRole('petugas'), controller.accounts);
+router.get('/petugas/audit', requireRole('petugas'), controller.audit);
+router.get('/petugas/ekspor', requireRole('petugas'), controller.exportExcel);
+module.exports = router;
